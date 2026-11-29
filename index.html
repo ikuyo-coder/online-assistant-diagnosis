@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>オンライン秘書適性診断｜デザイン確認用</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --ink: #4A4A4A;
+    --sub-ink: #8A8A8A;
+    --page-bg: #FAF8F6;
+    --card-bg: #FFFFFF;
+    --border: #ECE7E2;
+    --pink-main: #F59EAE;
+    --pink-title: #D7758C;
+    --pink-pale: #FCE8EB;
+    --blue-main: #78AFE3;
+    --blue-title: #548DBF;
+    --blue-pale: #CDE6F6;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --shadow-soft: 0 8px 24px rgba(74, 74, 74, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Maru Gothic ProN",
+      "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vh, 56px) 20px clamp(40px, 8vh, 72px);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: clamp(24px, 5vh, 40px);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: "Noto Serif JP", "Times New Roman", serif;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sub-ink);
+    margin: 0 0 10px;
+  }
+
+  .title {
+    font-size: clamp(1.4rem, 4.2vw, 1.9rem);
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--sub-ink);
+    margin: 0 0 18px;
+  }
+
+  .description {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .design-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: clamp(20px, 4vw, 28px);
+    text-align: center;
+  }
+
+  .design-card-swatch {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+  }
+
+  .design-card--a .design-card-swatch {
+    background: linear-gradient(135deg, var(--pink-pale), var(--pink-main));
+  }
+
+  .design-card--b .design-card-swatch {
+    background: linear-gradient(135deg, var(--blue-pale), var(--blue-main));
+  }
+
+  .design-label {
+    font-family: "Noto Serif JP", "Times New Roman", serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin: 0 0 6px;
+  }
+
+  .design-card--a .design-label {
+    color: var(--pink-title);
+  }
+
+  .design-card--b .design-label {
+    color: var(--blue-title);
+  }
+
+  .design-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .design-desc {
+    font-size: 0.88rem;
+    color: var(--sub-ink);
+    margin: 0 0 20px;
+  }
+
+  .design-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 20px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: transform 0.15s ease;
+  }
+
+  .design-btn:active {
+    transform: scale(0.98);
+  }
+
+  .design-card--a .design-btn {
+    background-color: var(--pink-main);
+    color: #56333D;
+    box-shadow: 0 6px 16px rgba(245, 158, 174, 0.35);
+  }
+
+  .design-card--b .design-btn {
+    background-color: var(--blue-main);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(120, 175, 227, 0.35);
+  }
+
+  .note {
+    margin: clamp(24px, 5vh, 36px) auto 0;
+    max-width: 560px;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--sub-ink);
+  }
+
+  @media (min-width: 600px) {
+    .cards {
+      flex-direction: row;
+    }
+
+    .design-card {
+      flex: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="header">
+    <p class="eyebrow">ONLINE ASSISTANT APTITUDE TEST</p>
+    <h1 class="title">オンライン秘書適性診断</h1>
+    <p class="subtitle">デザイン確認用・試作版</p>
+    <p class="description">2つのデザインをご用意しました。</p>
+  </header>
+
+  <div class="cards">
+    <div class="design-card design-card--a">
+      <div class="design-card-swatch" aria-hidden="true"></div>
+      <p class="design-label">DESIGN A</p>
+      <p class="design-name">ピンクバージョン</p>
+      <p class="design-desc">やさしく親しみやすいデザイン</p>
+      <a class="design-btn" href="pink/index.html">A案を確認する</a>
+    </div>
+
+    <div class="design-card design-card--b">
+      <div class="design-card-swatch" aria-hidden="true"></div>
+      <p class="design-label">DESIGN B</p>
+      <p class="design-name">水色バージョン</p>
+      <p class="design-desc">爽やかで上品なデザイン</p>
+      <a class="design-btn" href="blue/index.html">B案を確認する</a>
+    </div>
+  </div>
+
+  <p class="note">
+    ※現在は試作版のため、回答内容にかかわらず同じサンプル診断結果が表示されます。
+  </p>
+</div>
+
+</body>
+</html>
