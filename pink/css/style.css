@@ -485,7 +485,7 @@ button {
 
 .question-nav {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   gap: clamp(8px, 1.5vh, 12px);
 }
 

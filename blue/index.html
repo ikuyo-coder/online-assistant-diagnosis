@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
   rel="stylesheet"
 />
 <link rel="stylesheet" href="css/style.css" />
@@ -31,6 +31,9 @@
   .public-back-link:active {
     transform: scale(0.96);
   }
+  #screen-result .page-inner {
+    padding-top: 48px;
+  }
 </style>
 </head>
 <body>
@@ -41,51 +44,37 @@
 
   <!-- ============ 1. 表紙 ============ -->
   <section id="screen-cover" class="screen" data-screen="cover">
-    <div class="cover-bg-decor" aria-hidden="true">
-      <div class="cover-wave-decor cover-wave-decor--top">
-        <svg viewBox="0 0 400 100" preserveAspectRatio="none">
-          <path class="wave-fill" d="M0,40 C100,10 300,70 400,35 L400,0 L0,0 Z" />
-          <path class="wave-line" d="M0,40 C100,10 300,70 400,35" />
-        </svg>
-      </div>
-      <div class="cover-wave-decor cover-wave-decor--bottom">
-        <svg viewBox="0 0 400 100" preserveAspectRatio="none">
-          <path class="wave-fill" d="M0,60 C100,90 300,30 400,65 L400,100 L0,100 Z" />
-          <path class="wave-line" d="M0,60 C100,90 300,30 400,65" />
-        </svg>
-      </div>
+    <div class="cv-decor" aria-hidden="true">
+      <svg class="cv-decor-ring" viewBox="0 0 300 300">
+        <circle cx="300" cy="0" r="220" fill="none" stroke="#C9E2F3" stroke-width="1.5" />
+      </svg>
+      <div class="cv-decor-dash"></div>
     </div>
 
-    <div class="cover-content">
-      <div class="cover-header">
-        <p class="cover-english">ONLINE ASSISTANT</p>
-        <div class="cover-wave" aria-hidden="true">
-          <svg viewBox="0 0 300 16" preserveAspectRatio="none">
-            <path d="M0,8 Q15,0 30,8 T60,8 T90,8 T120,8 T150,8 T180,8 T210,8 T240,8 T270,8 T300,8"
-                  fill="none" stroke="#9CC4EC" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+    <div class="cv-content">
+      <div class="cv-top-row">
+        <span class="cv-kicker">ONLINE ASSISTANT</span>
+        <span class="cv-tag">APTITUDE TEST</span>
+      </div>
+      <div class="cv-rule"></div>
+
+      <div class="cv-head-row">
+        <div class="cv-figure">
+          <div class="cv-figure-frame">
+            <img id="cover-image" src="" alt="" />
+          </div>
+          <span class="cv-figure-caption">PROFILE</span>
         </div>
+
+        <h1 class="cv-headline">
+          <span class="cv-headline-sm">あなたは、</span>
+          <span class="cv-headline-sm">向いてる？</span>
+          <span class="cv-headline-md">オンライン秘書</span>
+          <span class="cv-headline-lg">適性診断</span>
+        </h1>
       </div>
 
-      <p class="cover-catch">5つの質問で分かる♪</p>
-
-      <h1 class="cover-title">
-        <span class="cover-title-sub">あなたは向いてる？</span>
-        <span class="cover-title-main cover-title-main--pink">オンライン秘書</span>
-        <span class="cover-title-main cover-title-main--blue">適性診断</span>
-        <svg class="cover-title-curve" viewBox="0 0 140 10" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <path d="M4,6 Q35,0 70,6 T136,6" fill="none" stroke="#E7A5B6" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-      </h1>
-
-      <div class="cover-illustration">
-        <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle--2" aria-hidden="true">✧</span>
-        <span class="sparkle sparkle--3" aria-hidden="true">✦</span>
-        <img id="cover-image" src="" alt="" />
-      </div>
-
-      <p class="cover-description">
+      <p class="cv-lead">
         5つのやさしい質問から、会社員や子育ての<br />
         経験を生かせる<br />
         「オンライン秘書の強みタイプ」を<br />
@@ -95,71 +84,71 @@
         今日からできる最初の一歩まで分かります。
       </p>
 
-      <button type="button" class="btn btn-primary btn-start" id="btn-start">
-        診断を始める♪
+      <button type="button" class="ms-btn cv-btn" id="btn-start">
+        <span class="ms-btn-text">診断を始める</span>
+        <span class="ms-btn-arrow" aria-hidden="true">→</span>
       </button>
-      <p class="cover-note">全5問・無料診断</p>
+      <p class="cv-foot">全5問・無料診断</p>
     </div>
   </section>
 
   <!-- ============ 2. 診断開始時の案内 ============ -->
   <section id="screen-intro" class="screen is-hidden" data-screen="intro">
-    <div class="screen-top-decor" aria-hidden="true">
-      <svg viewBox="0 0 400 48" preserveAspectRatio="none">
-        <path class="wave-fill" d="M0,20 C100,0 300,36 400,16 L400,0 L0,0 Z" />
-        <path class="wave-line" d="M0,20 C100,0 300,36 400,16" />
-      </svg>
-    </div>
+    <div class="ms-top-bar" aria-hidden="true"></div>
     <div class="page-inner">
-      <div class="card card-intro">
-        <div class="intro-illustration">
-          <img id="intro-image" src="" alt="" />
+      <div class="ms-panel ms-panel--intro">
+        <span class="ms-kicker">INTRODUCTION</span>
+        <div class="intro-body">
+          <div class="intro-figure">
+            <img id="intro-image" src="" alt="" />
+          </div>
+          <p class="intro-text">
+            ありがとうございます♪<br />
+            この診断では、会社員や子育てなど、これまでの経験や日常の中で身につけてきた、オンライン秘書のお仕事に生かせる「あなたらしい強み」を見つけます。<br />
+            質問は全部で5問。正解・不正解はありません。<br />
+            迷ったときは、今の自分にいちばん近いものを選べば大丈夫です。<br />
+            では、一緒に見つけていきましょう✨
+          </p>
         </div>
-        <p class="intro-text">
-          ありがとうございます♪<br />
-          この診断では、会社員や子育てなど、これまでの経験や日常の中で身につけてきた、オンライン秘書のお仕事に生かせる「あなたらしい強み」を見つけます。<br />
-          質問は全部で5問。正解・不正解はありません。<br />
-          迷ったときは、今の自分にいちばん近いものを選べば大丈夫です。<br />
-          では、一緒に見つけていきましょう✨
-        </p>
-        <button type="button" class="btn btn-primary btn-compact" id="btn-to-question">質問へ進む</button>
+        <button type="button" class="ms-btn ms-btn--block ms-btn--compact" id="btn-to-question">
+          <span class="ms-btn-text">質問へ進む</span>
+          <span class="ms-btn-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- ============ 3〜7. 質問画面（動的に描画） ============ -->
   <section id="screen-question" class="screen is-hidden" data-screen="question">
-    <div class="screen-top-decor" aria-hidden="true">
-      <svg viewBox="0 0 400 48" preserveAspectRatio="none">
-        <path class="wave-fill" d="M0,20 C100,0 300,36 400,16 L400,0 L0,0 Z" />
-        <path class="wave-line" d="M0,20 C100,0 300,36 400,16" />
-      </svg>
-    </div>
+    <div class="ms-top-bar" aria-hidden="true"></div>
     <div class="page-inner">
-      <div class="progress-wrap">
-        <p class="progress-label" id="question-counter">QUESTION 01 / 05</p>
+      <div class="q-progress">
+        <p class="q-progress-number" id="question-counter">QUESTION 01 / 05</p>
         <div class="progress-bar">
           <div class="progress-bar-fill" id="progress-bar-fill"></div>
         </div>
       </div>
 
-      <div class="card card-question">
-        <p class="question-intro" id="question-intro"></p>
-        <h2 class="question-heading" id="question-heading"></h2>
-        <p class="question-body" id="question-body"></p>
+      <div class="ms-panel q-panel">
+        <p class="q-eyebrow" id="question-intro"></p>
+        <h2 class="q-heading" id="question-heading"></h2>
+        <p class="q-body" id="question-body"></p>
 
         <div class="options" id="question-options" role="radiogroup"></div>
 
-        <div class="note-bubble">
-          <div class="note-bubble-illustration">
-            <img id="question-image" src="" alt="" />
+        <div class="q-column">
+          <span class="q-column-tag">MEMO</span>
+          <div class="q-column-body">
+            <div class="q-column-figure">
+              <img id="question-image" src="" alt="" />
+            </div>
+            <p class="q-column-text" id="question-note"></p>
           </div>
-          <p class="note-bubble-text" id="question-note"></p>
         </div>
 
         <div class="question-nav">
-          <button type="button" class="btn btn-secondary btn-compact" id="btn-prev">前の質問に戻る</button>
-          <button type="button" class="btn btn-primary btn-compact" id="btn-next" disabled>次の質問へ</button>
+          <button type="button" class="ms-btn ms-btn--ghost ms-btn--compact" id="btn-prev">前の質問に戻る</button>
+          <button type="button" class="ms-btn ms-btn--compact" id="btn-next" disabled>次の質問へ</button>
         </div>
       </div>
     </div>
@@ -167,134 +156,133 @@
 
   <!-- ============ 8. 診断結果 ============ -->
   <section id="screen-result" class="screen is-hidden" data-screen="result">
-    <div class="screen-top-decor" aria-hidden="true">
-      <svg viewBox="0 0 400 48" preserveAspectRatio="none">
-        <path class="wave-fill" d="M0,20 C100,0 300,36 400,16 L400,0 L0,0 Z" />
-        <path class="wave-line" d="M0,20 C100,0 300,36 400,16" />
-      </svg>
-    </div>
+    <div class="ms-top-bar" aria-hidden="true"></div>
     <div class="page-inner">
-      <p class="sample-badge" id="result-sample-badge"></p>
 
-      <!-- 結果冒頭 -->
-      <div class="result-block result-intro">
-        <div class="result-intro-illustration">
+      <div class="rp-report-head">
+        <span class="rp-report-kicker">DIAGNOSIS REPORT</span>
+        <span class="rp-sample-badge" id="result-sample-badge"></span>
+      </div>
+
+      <div class="rp-intro">
+        <div class="rp-intro-figure">
           <img id="result-intro-image" src="" alt="" />
         </div>
-        <p class="result-intro-text" id="result-intro-text"></p>
+        <p class="rp-intro-text" id="result-intro-text"></p>
       </div>
 
       <!-- ① 今の強みタイプ -->
-      <div class="card result-card" id="result-type-section">
-        <div class="result-card-header">
-          <span class="result-card-number">01</span>
-          <h3 class="result-card-title result-card-title--blue" id="result-type-heading"></h3>
+      <section class="rp-hero" id="result-type-section">
+        <h2 class="rp-hero-heading" id="result-type-heading"></h2>
+        <div class="rp-hero-main">
+          <span class="rp-hero-label" id="result-main-type-label"></span>
+          <p class="rp-hero-name" id="result-main-type-name"></p>
+          <p class="rp-hero-desc" id="result-main-type-desc"></p>
         </div>
-        <div class="type-card type-card--main">
-          <p class="type-card-label" id="result-main-type-label"></p>
-          <p class="type-card-name" id="result-main-type-name"></p>
-          <p class="type-card-desc" id="result-main-type-desc"></p>
+        <div class="rp-hero-sub">
+          <div class="rp-hero-sub-head">
+            <span class="rp-hero-sub-label" id="result-sub-type-label"></span>
+            <span class="rp-hero-sub-name" id="result-sub-type-name"></span>
+          </div>
+          <p class="rp-hero-sub-desc" id="result-sub-type-desc"></p>
         </div>
-        <div class="type-card type-card--sub">
-          <p class="type-card-label" id="result-sub-type-label"></p>
-          <p class="type-card-name" id="result-sub-type-name"></p>
-          <p class="type-card-desc" id="result-sub-type-desc"></p>
-        </div>
-      </div>
+      </section>
 
       <!-- ② あなたの強み -->
-      <div class="card result-card" id="result-strength-section">
-        <div class="result-card-header">
-          <span class="result-card-number">02</span>
-          <h3 class="result-card-title" id="result-strength-heading"></h3>
+      <section class="rp-section rp-section--strength" id="result-strength-section">
+        <div class="rp-section-head">
+          <span class="rp-section-no">02</span>
+          <h3 class="rp-section-title" id="result-strength-heading"></h3>
         </div>
-        <div class="result-card-body-with-image">
-          <div class="result-card-illustration">
+        <div class="rp-section-body">
+          <div class="rp-section-figure">
             <img id="result-strength-image" src="" alt="" />
           </div>
-          <div class="result-card-text" id="result-strength-paragraphs"></div>
+          <div class="rp-section-text" id="result-strength-paragraphs"></div>
         </div>
-        <p class="emphasis-box" id="result-strength-emphasis"></p>
-      </div>
+        <p class="rp-pull-quote" id="result-strength-emphasis"></p>
+      </section>
 
       <!-- ③ 注意したいポイント -->
-      <div class="card result-card result-card--caution" id="result-caution-section">
-        <div class="result-card-header">
-          <span class="result-card-number">03</span>
-          <h3 class="result-card-title" id="result-caution-heading"></h3>
+      <section class="rp-section rp-section--caution" id="result-caution-section">
+        <div class="rp-section-head">
+          <span class="rp-section-no">03</span>
+          <h3 class="rp-section-title" id="result-caution-heading"></h3>
         </div>
-        <div class="result-card-body-with-image">
-          <div class="result-card-illustration">
+        <div class="rp-section-body">
+          <div class="rp-section-figure">
             <img id="result-caution-image" src="" alt="" />
           </div>
-          <div class="result-card-text" id="result-caution-paragraphs"></div>
+          <div class="rp-section-text" id="result-caution-paragraphs"></div>
         </div>
-      </div>
+      </section>
 
       <!-- ④ 向いているオンライン秘書業務3つ -->
-      <div class="card result-card" id="result-work-section">
-        <div class="result-card-header">
-          <span class="result-card-number">04</span>
-          <h3 class="result-card-title" id="result-work-heading"></h3>
+      <section class="rp-section rp-section--work" id="result-work-section">
+        <div class="rp-section-head">
+          <span class="rp-section-no">04</span>
+          <h3 class="rp-section-title" id="result-work-heading"></h3>
         </div>
-        <div class="result-card-illustration result-card-illustration--work" id="result-work-illustration-wrap">
+        <div class="rp-work-illustration" id="result-work-illustration-wrap">
           <img id="result-work-image" src="" alt="" />
         </div>
         <div class="work-items" id="result-work-items"></div>
-      </div>
+      </section>
 
       <!-- ⑤ 未来のキャリアヒント -->
-      <div class="card result-card" id="result-career-section">
-        <div class="result-card-header">
-          <span class="result-card-number">05</span>
-          <h3 class="result-card-title" id="result-career-heading"></h3>
+      <section class="rp-section rp-section--career" id="result-career-section">
+        <div class="rp-section-head">
+          <span class="rp-section-no">05</span>
+          <h3 class="rp-section-title" id="result-career-heading"></h3>
         </div>
-        <div class="career-flow" id="result-career-flow"></div>
-        <div class="result-card-body-with-image">
-          <div class="result-card-illustration">
+        <div class="rp-career-steps" id="result-career-flow"></div>
+        <div class="rp-section-body">
+          <div class="rp-section-figure">
             <img id="result-career-image" src="" alt="" />
           </div>
-          <div class="result-card-text" id="result-career-paragraphs"></div>
+          <div class="rp-section-text" id="result-career-paragraphs"></div>
         </div>
-      </div>
+      </section>
 
       <!-- ⑥ 今日からできる最初の一歩 -->
-      <div class="card result-card" id="result-firststep-section">
-        <div class="result-card-header">
-          <span class="result-card-number">06</span>
-          <h3 class="result-card-title" id="result-firststep-heading"></h3>
+      <section class="rp-section rp-section--step" id="result-firststep-section">
+        <div class="rp-section-head">
+          <span class="rp-section-no">06</span>
+          <h3 class="rp-section-title" id="result-firststep-heading"></h3>
         </div>
-        <p class="result-lead-text" id="result-firststep-lead"></p>
+        <p class="rp-lead" id="result-firststep-lead"></p>
 
-        <div class="gift-card">
-          <p class="gift-label" id="result-gift-label"></p>
-          <p class="gift-name" id="result-gift-name"></p>
+        <div class="rp-ticket">
+          <span class="rp-ticket-label" id="result-gift-label"></span>
+          <p class="rp-ticket-name" id="result-gift-name"></p>
         </div>
 
-        <div class="result-card-body-with-image">
-          <div class="result-card-illustration">
+        <div class="rp-section-body">
+          <div class="rp-section-figure">
             <img id="result-firststep-image" src="" alt="" />
           </div>
-          <div class="result-card-text">
-            <p class="challenge-heading" id="result-challenge-heading"></p>
+          <div class="rp-section-text">
+            <p class="rp-challenge-heading" id="result-challenge-heading"></p>
             <p id="result-challenge-text"></p>
-            <p class="challenge-note" id="result-challenge-note"></p>
+            <p class="rp-challenge-note" id="result-challenge-note"></p>
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary btn-line" id="btn-line" disabled>
-          LINE登録特典を受け取る
+        <button type="button" class="ms-btn ms-btn--block" id="btn-line" disabled>
+          <span class="ms-btn-text">LINE登録特典を受け取る</span>
+          <span class="ms-btn-arrow" aria-hidden="true">→</span>
         </button>
-      </div>
+      </section>
 
       <!-- ⑦ 最後のメッセージ -->
-      <div class="card letter-card" id="result-message-section">
-        <div class="letter-illustration">
+      <section class="rp-letter" id="result-message-section">
+        <div class="rp-letter-figure">
           <img id="result-message-image" src="" alt="" />
         </div>
-        <div class="letter-text" id="result-message-paragraphs"></div>
-        <button type="button" class="btn btn-secondary btn-retry" id="btn-retry">もう一度診断する</button>
-      </div>
+        <div class="rp-letter-text" id="result-message-paragraphs"></div>
+        <button type="button" class="ms-btn ms-btn--ghost ms-btn--block" id="btn-retry">もう一度診断する</button>
+      </section>
+
     </div>
   </section>
 

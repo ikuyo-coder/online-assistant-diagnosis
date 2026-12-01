@@ -108,6 +108,9 @@
 
     const btnPrev = document.getElementById("btn-prev");
     btnPrev.style.visibility = index === 0 ? "hidden" : "visible";
+    // 第1問は「戻る」非表示時も表示枠を保持するため、ボタンの並び順を入れ替えて
+    // 見た目の配置(次へボタンが左側)を他の質問から変更しないようにする。
+    btnPrev.style.order = index === 0 ? "1" : "0";
   }
 
   function goToQuestion(index) {
